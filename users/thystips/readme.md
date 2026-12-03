@@ -44,40 +44,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 - KC_SFTUP        RShift when held, Up arrow when tapped
 - KC_RAISESPC     _RAISE layer mod when held, space when tapped
 - KC_LOWERSPC     _LOWER layer mod when held, space when tapped
-- KC_TSTOG        toggles between volume and Alt-Tab encoder control
-
-## AVAILABLE ENCODER ACTIONS
-
-- void encoder_action_volume(bool clockwise);
-- void encoder_action_mediatrack(bool clockwise);
-- void encoder_action_navword(bool clockwise);
-- void encoder_action_navpage(bool clockwise);
--
-- uint8_t get_selected_layer(void);
-- void encoder_action_layerchange(bool clockwise);
--
-- void encoder_action_rgb_speed(bool clockwise);
-- void encoder_action_rgb_hue(bool clockwise);
-- void encoder_action_rgb_saturation(bool clockwise);
-- void encoder_action_rgb_brightness(bool clockwise);
-- void encoder_action_rgb_mode(bool clockwise);
--
-- void encoder_action_alttabscroll(bool clockwise)
-- void encoder_toggle_alttabscroll(void);
-
 ## ENABLE FEATURES your keymap rules.mk
 
 STARTUP_NUMLOCK_ON = yes
 
 - turns on NUMLOCK by default
-
-ENCODER_DEFAULTACTIONS_ENABLE = yes
-
-- Enabled default encoder funtions
-- When enabled, use this in the keymap for an additional encoder processing
-- bool encoder_update_keymap(uint8_t index, bool clockwise)
-  
-OPTION: set ENCODER_DEFAULTACTIONS_INDEX to the encoder number if the encoder is not index 0
 
 TD_LSFT_CAPSLOCK_ENABLE = yes
 
@@ -93,13 +64,6 @@ IDLE_TIMEOUT_ENABLE = yes
 INVERT_NUMLOCK_INDICATOR
 
 - inverts the Num lock indicator, LED is on when num lock is off
-
-ALTTAB_SCROLL_ENABLE
-
-- When ENCODER_DEFAULTACTIONS_ENABLE = yes,
-    Enables Alt-Tab scrolling functions in default encoder,
-    bind KS_TSTOG to a key to enable/disable Alt-Tab vs Volume control
-- When defining your own encoder functions use encoder_action_alttabscroll(bool clockwise) to assign the encodr action
 
 ## FUNCTIONS
 

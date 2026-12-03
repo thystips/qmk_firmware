@@ -35,8 +35,7 @@ enum custom_user_keycodes {
     RGB_TOD,   // Timeout idle time down
     RGB_NITE,  // Turns off all rgb but allow rgb indicators to work
     RGB_DEF,   // Restore default RGB config
-
-    KC_TSTOG, // Tab Scroll Toggle
+    KC_WPM,    // Print current WPM to the host and console
 
     NEW_SAFE_RANGE // new safe range for keymap level custom keycodes
 };
@@ -61,33 +60,6 @@ enum custom_tapdance { TD_LSFT_CAPSLOCK, TD_LSFT_CAPS_WIN };
 #else // regular Shift
 #    define KC_LSFTCAPS KC_LSFT
 #endif // TD_LSFT_CAPSLOCK_ENABLE
-
-// ENCODER ACTIONS
-#ifdef ENCODER_ENABLE
-void encoder_action_volume(bool clockwise);
-void encoder_action_mediatrack(bool clockwise);
-void encoder_action_navword(bool clockwise);
-void encoder_action_navpage(bool clockwise);
-void encoder_action_rgbhue(bool clockwise);
-
-uint8_t get_selected_layer(void);
-void    encoder_action_layerchange(bool clockwise);
-
-#    if defined(RGB_MATRIX_ENABLE) || defined(RGBLIGHT_ENABLE)
-void encoder_action_rgb_speed(bool clockwise);
-void encoder_action_rgb_hue(bool clockwise);
-void encoder_action_rgb_saturation(bool clockwise);
-void encoder_action_rgb_brightness(bool clockwise);
-void encoder_action_rgb_mode(bool clockwise);
-#    endif // RGB_MATRIX_ENABLE / RGBLIGHT_ENABLE
-
-#    ifdef ALTTAB_SCROLL_ENABLE
-void encoder_action_alttabscroll(bool clockwise);
-void encoder_toggle_alttabscroll(void);
-void encoder_tick_alttabscroll(void);
-bool encoder_get_alttabscroll(void);
-#    endif // ALTTAB_SCROLL_ENABLE
-#endif     // ENCODER_ENABLE
 
 #ifdef RGB_MATRIX_ENABLE
 // RGB custom colours

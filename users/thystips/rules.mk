@@ -1,14 +1,4 @@
 SRC += thystips.c
-ifdef ENCODER_ENABLE
-	# include encoder related code when enabled
-ifeq ($(strip $(ENCODER_DEFAULTACTIONS_ENABLE)), yes)
-		OPT_DEFS += -DENCODER_DEFAULTACTIONS_ENABLE
-	endif
-	ifeq ($(strip $(ALTTAB_SCROLL_ENABLE)), yes)
-		OPT_DEFS += -DALTTAB_SCROLL_ENABLE
-	endif
-	SRC += thystips_encoder.c
-endif
 ifeq ($(strip $(TD_LSFT_CAPSLOCK_ENABLE)), yes)
     OPT_DEFS += -DTD_LSFT_CAPSLOCK_ENABLE
 endif

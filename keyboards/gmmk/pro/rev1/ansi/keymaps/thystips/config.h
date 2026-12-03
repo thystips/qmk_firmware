@@ -17,26 +17,17 @@
 
 #pragma once
 
-#define TAPPING_TOGGLE 2
-// TT set to two taps
-
 /*  Handle GRAVESC combo keys */
 #define GRAVE_ESC_ALT_OVERRIDE
 // Always send Escape if Alt is pressed
 #define GRAVE_ESC_CTRL_OVERRIDE
 // Always send Escape if Control is pressed
 
-#define TAPPING_TERM 180
+#define TAPPING_TERM 350
+#define DOUBLE_TAP_SHIFT_TURNS_ON_CAPS_WORD
 
 #ifdef RGB_MATRIX_ENABLE
 #    define RGB_MATRIX_DEFAULT_MODE RGB_MATRIX_SOLID_COLOR
-#    define RGB_DISABLE_WHEN_USB_SUSPENDED
+#    define RGB_MATRIX_SLEEP
 #    define RGB_MATRIX_FUNCTION_COLOR RGB_GOLD
-#    define RGB_MATRIX_KEYPRESSES RGB_MATRIX_FRAMEBUFFER_EFFECTS
-#endif
-
-#ifdef ENCODER_ENABLE
-#    ifndef ENCODER_DEFAULTACTIONS_INDEX
-#        define ENCODER_DEFAULTACTIONS_INDEX 0 // can select encoder index if there are multiple encoders
-#    endif
 #endif

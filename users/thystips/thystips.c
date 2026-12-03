@@ -101,19 +101,14 @@ void timeout_tick_timer(void) {
 
 #endif // IDLE_TIMEOUT_ENABLE
 
-#if defined(ALTTAB_SCROLL_ENABLE) || defined(IDLE_TIMEOUT_ENABLE) // timer features
+#ifdef IDLE_TIMEOUT_ENABLE
 __attribute__((weak)) void matrix_scan_keymap(void) {}
 
 void matrix_scan_user(void) {
-#    ifdef ALTTAB_SCROLL_ENABLE
-    encoder_tick_alttabscroll();
-#    endif
-#    ifdef IDLE_TIMEOUT_ENABLE
     timeout_tick_timer();
-#    endif
     matrix_scan_keymap();
 }
-#endif // ALTTAB_SCROLL_ENABLE or IDLE_TIMEOUT_ENABLE
+#endif // IDLE_TIMEOUT_ENABLE
 
 // PROCESS KEY CODES
 __attribute__((weak)) bool process_record_keymap(uint16_t keycode, keyrecord_t *record) {
@@ -162,11 +157,22 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             break;
 #endif // RGB_MATRIX_ENABLE
 
-#ifdef ALTTAB_SCROLL_ENABLE
-        case KC_TSTOG:
-            if (record->event.pressed) encoder_toggle_alttabscroll();
-            break;
-#endif // ALTTAB_SCROLL_ENABLE
+#ifdef WPM_ENABLE
+        case KC_WPM:
+            if (record->event.pressed) {
+                uint8_t     wpm      = get_current_wpm();
+                const char *wpm_text = get_u8_str(wpm, ' ');
+                while (*wpm_text == ' ') {
+                    wpm_text++;
+                }
+                SEND_STRING("WPM: ");
+                send_string(wpm_text);
+#    ifdef CONSOLE_ENABLE
+                uprintf("WPM: %u\n", wpm);
+#    endif
+            }
+            return false;
+#endif
 
         default:
             if (record->event.pressed) {
